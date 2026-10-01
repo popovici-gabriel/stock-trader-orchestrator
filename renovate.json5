@@ -1,0 +1,9 @@
+{
+  // Renovate is a software which automatically updates the dependencies of your projects.
+  // Renovate needs to be enabled for a GitLab project, before it starts creating Merge Requests.
+  // To enable, add user "pmamrenovate" as a "Developer" to the project or GitLab group.
+  // If you do not want to use Renovate, you can simply ignore or delete this file.
+  // See https://mam-confluence.1and1.com/x/W4-0Eg
+
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+}

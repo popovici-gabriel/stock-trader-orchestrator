@@ -1,0 +1,8 @@
+# Use standard Auto DevOps workflow
+# Workflow Documentation: https://mam-confluence.1and1.com/x/Z-LtC
+# GitLab Defaults Documentation: https://git.mam.dev/help/ci/yaml/index.md#default
+include:
+  - template: Auto-DevOps.gitlab-ci.yml
+
+variables:
+  MAM_CI_CREATE_RELEASE_NOTES: "yes"
