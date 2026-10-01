@@ -27,7 +27,12 @@
         <system>GitLab</system>
         <url>${project.scm.url}/-/pipelines</url>
     </ciManagement>
+    <issueManagement>
+        <system>GitLab</system>
+        <url>https://git.mam.dev/gpopovici/temporal-playground/-/issues</url>
+    </issueManagement>
     <properties>
+        <java.version>25</java.version>
         <projectVersionPolicyId>ONOArtifactoryVersionPolicy</projectVersionPolicyId>
         <mam-project.lifecycleState>PLANNED</mam-project.lifecycleState>
     </properties>
