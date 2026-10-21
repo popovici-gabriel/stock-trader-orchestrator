@@ -84,6 +84,9 @@ flowchart TD
     C -- no --> E([workflow output])
 ```
 
+View from Orkes Web Console:
+![Autonomous agentic stock trader workflow](docs/agentic_stock_trader_autonomous.png)
+
 ### Step by step
 
 1. **`init_account`** (`SET_VARIABLE`): initialises the variables `balance = initial_balance`, `portfolio = {}`, `prices = {}`, `last_trade = "None yet"`.
