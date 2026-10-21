@@ -14,14 +14,14 @@ The project uses GitLab Auto DevOps through `.gitlab-ci.yml`; do not add assumpt
 
 ## Architecture
 
-- `Application` is the Spring Boot entry point. Its package, `dev.mam.example.temporal.playground`, is the component-scan root.
+- `StockTraderOrchestratorApplication` is the Spring Boot entry point. Its package, `dev.mam.example.temporal.playground`, is the component-scan root.
 - HTTP resources live under `resource`. `ExampleController` exposes `GET /` and returns the configured `spring.application.name`.
 - `WebSecurityConfig` defines two ordered filter chains:
   - The management chain (`@Order(0)`) applies to `/-system/**`, permits the approved info, health, Prometheus, and Mail & Media endpoints, and denies other actuator endpoints.
   - The application chain (`@Order(1)`) permits the error dispatcher, `/.well-known/security.txt`, and `/`, then denies all other application paths. CSRF remains enabled by default.
 - Runtime configuration is in `src/main/resources/application.yaml`. The application name is `temporal-playground`, and the default profile group activates `stage-workstation` and `brand-any`. The management server uses an ephemeral port.
 - The Maven project combines Spring Boot Actuator, Security, and MVC with the internal Hammer web MVC and REST client starters. Dependency and plugin versions are inherited from the `portalpom3` parent.
-- Tests use JUnit 5 and Spring Boot test support. `ApplicationTests` verifies context startup; `ExampleControllerTest` uses `@WebMvcTest` and explicitly imports `WebSecurityConfig` so the endpoint is tested with the application security rules.
+- Tests use JUnit 5 and Spring Boot test support. `StockTraderOrchestratorApplicationTests` verifies context startup; `ExampleControllerTest` uses `@WebMvcTest` and explicitly imports `WebSecurityConfig` so the endpoint is tested with the application security rules.
 
 ## Repository conventions
 
