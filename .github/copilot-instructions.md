@@ -7,8 +7,12 @@
 - Run the complete test suite with `mvn test`.
 - Run one test class with `mvn -Dtest=ExampleControllerTest test` or `mvn -Dtest=StockTraderOrchestratorApplicationTests test`.
 - Run one test method with `mvn -Dtest=ExampleControllerTest#testIndexGet test`.
+- Run unit and integration (`*IT`) tests plus enforcer checks with `mvn verify`.
 - Start the application locally with `mvn spring-boot:run`.
 - There is no repository-specific lint or formatting command configured. The Maven parent (`portalpom3`) supplies shared build behavior and dependency/plugin management.
+- `.portalpom3-profiles/spring-boot-docker` enables a Docker image build during `mvn package`; add `-Ddocker.skip=true` when Docker is unavailable locally (e.g. `mvn package -Ddocker.skip=true`).
+- Surefire/Failsafe run tests in random order, so tests must not depend on execution order.
+- The repackaged jar has the classifier `exec` (`target/<finalName>-exec.jar`).
 
 The project uses GitLab Auto DevOps through `.gitlab-ci.yml`; do not add assumptions about a separate GitHub Actions workflow.
 
@@ -32,4 +36,10 @@ The project uses GitLab Auto DevOps through `.gitlab-ci.yml`; do not add assumpt
 - Preserve the filter-chain ordering: the management chain must be evaluated before the general application chain.
 - Keep configuration in YAML under the existing application/test resource locations and use Spring properties rather than hard-coding environment-specific values.
 - The repo uses OpenSpec (`openspec/config.yaml`, schema `spec-driven`) with the prompts in `.github/prompts/opsx-*.prompt.md` and skills in `.github/skills/openspec-*` for proposing, applying, syncing, and archiving changes.
-- Follow the existing test style: JUnit 5 tests, Spring Boot test annotations, `MockMvc` for MVC behavior, and grouped assertions with `andExpectAll` where multiple response properties are checked.
+- Follow the existing test style: JUnit 5 tests, Spring Boot test annotations, `MockMvc` for MVC behavior, and grouped assertions with `andExpectAll` where multiple response properties are checked. Prefer `@WebMvcTest` slices over `@SpringBootTest`, keep security enabled in tests (`@WithMockUser`, `.with(csrf())` for modifying requests), and do not prefix new test methods with `test` (existing ones stay as is).
+- Do not override `management.server.port` in main configuration (Hammer provides port `8081` and base path `/-system`); only the test profile uses port `0`. Probes and metrics live at `/-system/...` (e.g. `/-system/prometheus`).
+- Dependencies/plugins are version-managed by `portalpom3`: omit `<version>` for managed ones and override via the `IDENTIFIER.version` property when necessary. Never disable the enforcer plugin. Avoid Lombok, Guava, and Apache Commons.
+- Use `YAML` for configuration (not `.properties`); `@Configuration` classes use `proxyBeanMethods = false`, `@ConfigurationProperties` types are named `*Properties` and live in `config`. Prefer constructor injection.
+- Outbound HTTP uses Hammer `RestClient` via `RestClientBuilderFactory` with named clients under `hammer.restclient.spec`; do not use `RestTemplate` or instantiate an unconfigured `RestClient.Builder`.
+- Detailed MaM guidelines (security, observability, Problem Details, operations, code style, testing) live in `.github/instructions/*.instructions.md`; repository-wide rules are in `AGENTS.md`.
+- Java style: 4-space indentation, lines ≤ 130 characters, SLF4J parameterized logging, and Lambda DSL for `HttpSecurity`.
