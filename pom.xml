@@ -7,20 +7,20 @@
         <version>1-SNAPSHOT</version>
     </parent>
     <groupId>dev.mam.example</groupId>
-    <artifactId>temporal-playground</artifactId>
+    <artifactId>stock-trader-orchestrator</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>spring-boot-jar</packaging>
-    <name>temporal-playground</name>
+    <name>stock-trader-orchestrator</name>
     <description>Spring Boot AI Temporal.io Playground</description>
-    <url>https://git.mam.dev/GROUP/temporal-playground</url>
+    <url>https://git.mam.dev/GROUP/stock-trader-orchestrator</url>
     <organization>
         <name>Paid Products Application Development Romania</name>
         <url>https://united-internet.org/profiles/teams/21392400</url>
     </organization>
     <scm>
-        <connection>scm:git:https://git.mam.dev/GROUP/temporal-playground.git</connection>
-        <developerConnection>scm:git:https://git.mam.dev/GROUP/temporal-playground.git</developerConnection>
-        <url>https://git.mam.dev/GROUP/temporal-playground</url>
+        <connection>scm:git:https://git.mam.dev/GROUP/stock-trader-orchestrator.git</connection>
+        <developerConnection>scm:git:https://git.mam.dev/GROUP/stock-trader-orchestrator.git</developerConnection>
+        <url>https://git.mam.dev/GROUP/stock-trader-orchestrator</url>
         <tag>HEAD</tag>
     </scm>
     <ciManagement>
@@ -29,7 +29,7 @@
     </ciManagement>
     <issueManagement>
         <system>GitLab</system>
-        <url>https://git.mam.dev/gpopovici/temporal-playground/-/issues</url>
+        <url>https://git.mam.dev/gpopovici/stock-trader-orchestrator/-/issues</url>
     </issueManagement>
     <properties>
         <java.version>25</java.version>
