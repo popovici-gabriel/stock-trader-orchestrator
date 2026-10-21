@@ -84,7 +84,7 @@ flowchart TD
     C -- no --> E([workflow output])
 ```
 
-View from Orkes Web Console:
+View from Orkes web Console:
 ![Autonomous agentic stock trader workflow](docs/agentic_stock_trader_autonomous.png)
 
 ### Step by step
