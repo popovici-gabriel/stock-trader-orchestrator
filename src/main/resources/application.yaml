@@ -1,9 +1,11 @@
 spring:
+  main:
+    banner-mode: console
   application:
     name: stock-trader-orchestrator
   profiles:
     group:
-      default: stage-workstation,brand-any
+      default: stage-workstation,brand-any, local
 conductor:
   client:
     root-uri: ${CONDUCTOR_BASE_URL:https://developer.orkescloud.com/api}
