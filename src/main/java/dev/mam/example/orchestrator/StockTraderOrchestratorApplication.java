@@ -1,6 +1,5 @@
 package dev.mam.example.orchestrator;
 
-import java.time.Duration;
 import java.util.Arrays;
 
 import org.slf4j.Logger;
@@ -11,28 +10,39 @@ import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 
+import dev.mam.example.orchestrator.service.WorkflowService;
+
 @SpringBootApplication
 public class StockTraderOrchestratorApplication implements CommandLineRunner {
 
     private static final Logger LOG = LoggerFactory.getLogger(StockTraderOrchestratorApplication.class);
+
+    private final WorkflowService workflowService;
+
+    StockTraderOrchestratorApplication(WorkflowService workflowService) {
+        this.workflowService = workflowService;
+    }
+
+    @Override
+    public void run(String... args) throws InterruptedException {
+        LOG.info(" >>> Running with argument(s): {}", Arrays.toString(args));
+        String workflowId = workflowService.startWorkflow(args);
+        Runtime.getRuntime().addShutdownHook(Thread.ofPlatform().unstarted(() -> {
+            try {
+                workflowService.shutdownWorkflow(workflowId);
+            } catch (RuntimeException e) {
+                LOG.warn("Workflow {} could not be stopped: {}", workflowId, e.getMessage());
+            }
+        }));
+        workflowService.awaitWorkflow(workflowId);
+        LOG.info(" <<< Exiting application");
+    }
 
     static void main(String[] args) {
         var context = new SpringApplicationBuilder(StockTraderOrchestratorApplication.class)
                 .web(WebApplicationType.NONE)
                 .run(args);
         System.exit(SpringApplication.exit(context));
-    }
-
-    @Override
-    public void run(String... args) {
-        LOG.info(" >>> Running with argument(s): {}",  Arrays.toString(args));
-        try {
-            Thread.sleep(Duration.ofSeconds(5).toMillis());
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            LOG.error("Thread was interrupted", e);
-        }
-        LOG.info(" <<< Exiting application");
     }
 
 }

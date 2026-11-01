@@ -1,7 +1,8 @@
-package dev.mam.example.orchestrator;
+package dev.mam.example.orchestrator.service;
 
 import java.time.Duration;
 import java.util.Map;
+import java.util.Objects;
 
 import org.springframework.stereotype.Service;
 
@@ -26,7 +27,7 @@ public class WorkflowService {
 
     private final ObjectMapper objectMapper;
 
-    public String startWorkflow(String... args) throws InterruptedException {
+    public String startWorkflow(String... args) {
         log.info("Starting workflow with arguments: {}", (Object) args);
 
         StartWorkflowRequest request = new StartWorkflowRequest();
@@ -38,7 +39,10 @@ public class WorkflowService {
 
         String workflowId = workflowClient.startWorkflow(request);
         log.info("Track the agent here: {}", clientProperties.getRootUri() + "/execution/" + workflowId);
+        return workflowId;
+    }
 
+    public void awaitWorkflow(String workflowId) throws InterruptedException {
         String lastTrade = "None yet";
         Workflow workflow = workflowClient.getWorkflow(workflowId, false);
         while (workflow.getStatus() == Workflow.WorkflowStatus.RUNNING) {
@@ -56,7 +60,15 @@ public class WorkflowService {
                 objectMapper
                         .writerWithDefaultPrettyPrinter()
                         .writeValueAsString(workflow.getOutput()));
-
-        return workflowId;
     }
+
+    public void shutdownWorkflow(String workflowId) {
+        Objects.requireNonNull(workflowId, "workflowId must not be null");
+        if (workflowClient.getWorkflow(workflowId, false).getStatus() != Workflow.WorkflowStatus.RUNNING) {
+            return;
+        }
+        log.info("Stopping the agent...");
+        workflowClient.terminateWorkflow(workflowId, "Stopped with Ctrl+C");
+    }
+
 }
