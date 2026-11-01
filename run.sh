@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 
 args=""
 for a in "$@"; do
-    args="${args:+$args,}$a"
+    args="${args:+$args }$a"
 done
 
 exec mvn -q spring-boot:run -Ddocker.skip=true \
