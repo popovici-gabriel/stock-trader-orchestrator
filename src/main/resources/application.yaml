@@ -12,4 +12,4 @@ conductor:
     verifying-ssl: false
     worker-name-prefix: stock-trader-orchestrator
     key-id: ${CONDUCTOR_AUTH_KEY}
-    key-secret: ${CONDUCTOR_AUTH_SECRET}
+    secret: ${CONDUCTOR_AUTH_SECRET}

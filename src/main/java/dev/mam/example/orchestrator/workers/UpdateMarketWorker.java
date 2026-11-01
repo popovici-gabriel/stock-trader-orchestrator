@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
+import org.springframework.stereotype.Component;
 
 import com.netflix.conductor.common.metadata.tasks.Task;
 import com.netflix.conductor.common.metadata.tasks.TaskResult;
@@ -18,6 +19,7 @@ import dev.mam.example.orchestrator.model.TradingSupport;
 /**
  * Simulated market: each price moves by up to 5% per turn. Returns the account's value and allocation.
  */
+@Component
 public class UpdateMarketWorker {
 
     @WorkerTask(value = "update_market")
