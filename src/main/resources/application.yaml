@@ -8,7 +8,7 @@ spring:
       default: stage-workstation,brand-any, local
 conductor:
   client:
-    root-uri: ${CONDUCTOR_BASE_URL:https://developer.orkescloud.com/api}
+    root-uri: https://developer.orkescloud.com/api
     verifying-ssl: false
     worker-name-prefix: stock-trader-orchestrator
     key-id: ${CONDUCTOR_AUTH_KEY}

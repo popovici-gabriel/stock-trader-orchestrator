@@ -38,7 +38,7 @@ public class WorkflowService {
                 "model", System.getenv().getOrDefault("DEFAULT_MODEL", "claude-haiku-5-5")));
 
         String workflowId = workflowClient.startWorkflow(request);
-        log.info("Track the agent here: {}", clientProperties.getRootUri() + "/execution/" + workflowId);
+        log.info("Track the agent here: {}", uiHost(clientProperties.getRootUri()) + "/execution/" + workflowId);
         return workflowId;
     }
 
@@ -69,6 +69,10 @@ public class WorkflowService {
         }
         log.info("Stopping the agent...");
         workflowClient.terminateWorkflow(workflowId, "Stopped with Ctrl+C");
+    }
+
+    private static String uiHost(String serverUrl) {
+        return serverUrl.replaceAll("/+$", "").replaceAll("/api$", "");
     }
 
 }
