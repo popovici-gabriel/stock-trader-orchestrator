@@ -1,4 +1,4 @@
-package dev.mam.example.temporal.playground.resource;
+package dev.mam.example.orchestrator.resource;
 
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -11,7 +11,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.MockMvc;
 
-import dev.mam.example.temporal.playground.config.WebSecurityConfig;
+import dev.mam.example.orchestrator.config.WebSecurityConfig;
 
 @WebMvcTest(ExampleController.class)
 @Import(WebSecurityConfig.class)

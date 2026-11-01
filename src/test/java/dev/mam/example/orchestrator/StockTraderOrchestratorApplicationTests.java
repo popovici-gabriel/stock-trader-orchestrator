@@ -1,4 +1,4 @@
-package dev.mam.example.temporal.playground;
+package dev.mam.example.orchestrator;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

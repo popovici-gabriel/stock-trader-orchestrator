@@ -1,9 +1,10 @@
-package dev.mam.example.temporal.playground.config;
+package dev.mam.example.orchestrator.config;
 
 import org.springframework.boot.actuate.info.InfoEndpoint;
 import org.springframework.boot.health.actuate.endpoint.HealthEndpoint;
 import org.springframework.boot.micrometer.metrics.autoconfigure.export.prometheus.PrometheusScrapeEndpoint;
 import org.springframework.boot.security.autoconfigure.actuate.web.servlet.EndpointRequest;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -16,6 +17,7 @@ import com.unitedinternet.mam.hammer.mamconfiguration.security.web.MaMEndpoints;
 import jakarta.servlet.DispatcherType;
 
 @Configuration(proxyBeanMethods = false)
+@ConditionalOnWebApplication
 public class WebSecurityConfig {
 
     /**
