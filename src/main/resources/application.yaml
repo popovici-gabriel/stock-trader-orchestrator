@@ -4,3 +4,10 @@ spring:
   profiles:
     group:
       default: stage-workstation,brand-any
+conductor:
+  client:
+    root-uri: ${CONDUCTOR_BASE_URL:https://developer.orkescloud.com/api}
+    verifying-ssl: false
+    worker-name-prefix: stock-trader-orchestrator
+    key-id: ${CONDUCTOR_AUTH_KEY}
+    key-secret: ${CONDUCTOR_AUTH_SECRET}
