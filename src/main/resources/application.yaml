@@ -1,6 +1,6 @@
 spring:
   application:
-    name: temporal-playground
+    name: stock-trader-orchestrator
   profiles:
     group:
       default: stage-workstation,brand-any
