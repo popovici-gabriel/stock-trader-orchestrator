@@ -10,6 +10,16 @@ trader:
   llm:
     provider: Claude
     model: claude-haiku-5-5
+  account:
+    initial-balance: 5000
+  market:
+    starting-prices:
+      - { instrument: AAPL, price: 230.00 }
+      - { instrument: AMZN, price: 190.00 }
+      - { instrument: GOOGL, price: 170.00 }
+      - { instrument: MSFT, price: 420.00 }
+      - { instrument: NVDA, price: 120.00 }
+      - { instrument: TSLA, price: 250.00 }
 conductor:
   client:
     root-uri: https://developer.orkescloud.com/api

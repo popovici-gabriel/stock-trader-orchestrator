@@ -12,11 +12,6 @@ import java.util.Map;
  */
 public final class TradingSupport {
 
-    public static final Map<String, BigDecimal> STARTING_PRICES = Map.of(
-            "AAPL", new BigDecimal("230.00"), "AMZN", new BigDecimal("190.00"),
-            "GOOGL", new BigDecimal("170.00"), "MSFT", new BigDecimal("420.00"),
-            "NVDA", new BigDecimal("120.00"), "TSLA", new BigDecimal("250.00"));
-
     // Trading rules, as fractions of the account's total value
     public static final BigDecimal MIN_CASH = new BigDecimal("0.10");
     public static final BigDecimal MAX_POSITION = new BigDecimal("0.40");

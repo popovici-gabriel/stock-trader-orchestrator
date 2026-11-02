@@ -14,6 +14,8 @@ import com.netflix.conductor.common.metadata.tasks.Task;
 import com.netflix.conductor.common.metadata.tasks.TaskResult;
 import com.netflix.conductor.sdk.workflow.task.WorkerTask;
 
+import dev.mam.example.orchestrator.config.MarketData;
+import dev.mam.example.orchestrator.model.InstrumentPrice;
 import dev.mam.example.orchestrator.model.TradingSupport;
 
 /**
@@ -22,12 +24,21 @@ import dev.mam.example.orchestrator.model.TradingSupport;
 @Component
 public class UpdateMarketWorker {
 
+    private final MarketData marketData;
+
+    UpdateMarketWorker(MarketData marketData) {
+        this.marketData = marketData;
+    }
+
     @WorkerTask(value = "update_market")
     public TaskResult update(Task task) {
         Map<String, Object> input = task.getInputData();
         Map<String, BigDecimal> current = TradingSupport.toPrices(input.get("prices"));
         if (current.isEmpty()) {
-            current = TradingSupport.STARTING_PRICES;
+            current = new LinkedHashMap<>();
+            for (InstrumentPrice start : marketData.startingPrices()) {
+                current.put(start.instrument(), start.price());
+            }
         }
         Map<String, Integer> portfolio = TradingSupport.toPortfolio(input.get("portfolio"));
         BigDecimal balance = TradingSupport.toDecimal(input.get("balance"));

@@ -17,6 +17,7 @@ import com.netflix.conductor.common.metadata.workflow.StartWorkflowRequest;
 import com.netflix.conductor.common.metadata.workflow.WorkflowDef;
 import com.netflix.conductor.common.run.Workflow;
 
+import dev.mam.example.orchestrator.config.AccountProperties;
 import dev.mam.example.orchestrator.config.LlmProperties;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -40,6 +41,8 @@ public class WorkflowService {
 
     private final LlmProperties llmProperties;
 
+    private final AccountProperties accountProperties;
+
     public void registerWorkflowDef() {
         try (InputStream in = WorkflowService.class.getResourceAsStream(WORKFLOW_DEF_RESOURCE)) {
             WorkflowDef def = objectMapper.readValue(in, WorkflowDef.class);
@@ -58,6 +61,7 @@ public class WorkflowService {
         request.setVersion(1);
         request.setInput(Map.of(
                 "instructions", args.length > 0 ? String.join(" ", args) : "Trade actively to grow the account",
+                "initial_balance", accountProperties.initialBalance(),
                 "llmProvider", llmProperties.provider(),
                 "model", llmProperties.model()));
 
