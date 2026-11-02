@@ -19,8 +19,11 @@ import com.netflix.conductor.common.run.Workflow;
 
 import dev.mam.example.orchestrator.config.AccountProperties;
 import dev.mam.example.orchestrator.config.LlmProperties;
+import dev.mam.example.orchestrator.model.TraderWorkflowInput;
+import dev.mam.example.orchestrator.model.TradingProgress;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
 @AllArgsConstructor
@@ -59,11 +62,12 @@ public class WorkflowService {
         StartWorkflowRequest request = new StartWorkflowRequest();
         request.setName(WORKFLOW_NAME);
         request.setVersion(1);
-        request.setInput(Map.of(
-                "instructions", args.length > 0 ? String.join(" ", args) : "Trade actively to grow the account",
-                "initial_balance", accountProperties.initialBalance(),
-                "llmProvider", llmProperties.provider(),
-                "model", llmProperties.model()));
+        request.setInput(objectMapper.convertValue(new TraderWorkflowInput(
+                args.length > 0 ? String.join(" ", args) : "Trade actively to grow the account",
+                accountProperties.initialBalance(),
+                llmProperties.provider(),
+                llmProperties.model()), new TypeReference<>() {
+        }));
 
         String workflowId = workflowClient.startWorkflow(request);
         log.info("Track the agent here: {}", uiHost(clientProperties.getRootUri()) + "/execution/" + workflowId);
@@ -74,12 +78,11 @@ public class WorkflowService {
         String lastTrade = "None yet";
         Workflow workflow = workflowClient.getWorkflow(workflowId, false);
         while (workflow.getStatus() == Workflow.WorkflowStatus.RUNNING) {
-            Map<String, Object> v = workflow.getVariables();
-            Object trade = v.get("last_trade");
-            if (trade != null && !trade.equals(lastTrade)) {
-                lastTrade = trade.toString();
+            TradingProgress progress = objectMapper.convertValue(workflow.getVariables(), TradingProgress.class);
+            if (progress.lastTrade() != null && !progress.lastTrade().equals(lastTrade)) {
+                lastTrade = progress.lastTrade();
                 log.info("{} | cash: {} | total value: {} ({}%)", lastTrade,
-                        v.get("balance"), v.get("total_value"), v.get("change_percent"));
+                        progress.balance(), progress.totalValue(), progress.changePercent());
             }
             Thread.sleep(Duration.ofSeconds(2));
             workflow = workflowClient.getWorkflow(workflowId, false);
