@@ -1,0 +1,101 @@
+20:28:12.483 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to System property 'spring.devtools.restart.enabled' being set to false
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (4.1.2)
+
+     _             _         _                 _           
+ ___| |_ ___   ___| | __    | |_ _ __ __ _  __| | ___ _ __ 
+/ __| __/ _ \ / __| |/ /____| __| '__/ _` |/ _` |/ _ \ '__|
+\__ \ || (_) | (__|   <_____| |_| | | (_| | (_| |  __/ |   
+|___/\__\___/ \___|_|\_\     \__|_|  \__,_|\__,_|\___|_|   
+                _               _             _             
+  ___  _ __ ___| |__   ___  ___| |_ _ __ __ _| |_ ___  _ __ 
+ / _ \| '__/ __| '_ \ / _ \/ __| __| '__/ _` | __/ _ \| '__|
+| (_) | | | (__| | | |  __/\__ \ |_| | | (_| | || (_) | |   
+ \___/|_|  \___|_| |_|\___||___/\__|_|  \__,_|\__\___/|_|   
+
+
+2026-11-02T20:28:12.752+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] m.e.o.StockTraderOrchestratorApplication : Starting StockTraderOrchestratorApplication using Java 26.0.2 with PID 99557 (/Users/gpopovici/project/work/other/stock-trader-orchestrator/target/classes started by gpopovici in /Users/gpopovici/project/work/other/stock-trader-orchestrator)
+2026-11-02T20:28:12.752+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] m.e.o.StockTraderOrchestratorApplication : No active profile set, falling back to 4 default profiles: "default", "stage-workstation", "brand-any", "local"
+2026-11-02T20:28:13.177+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] i.o.c.client.http.OrkesAuthentication    : Setting token refresh interval to 2700 seconds
+2026-11-02T20:28:13.235+02:00  WARN 99557 --- [stock-trader-orchestrator] [           main] c.n.c.client.http.ConductorClient        : Unsafe client - Disabling SSL certificate validation is dangerous and should only be used in development environments
+2026-11-02T20:28:15.066+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] c.n.c.s.w.e.t.AnnotatedWorkerExecutor    : Adding worker for task buy_stock, method public dev.mam.example.orchestrator.model.TradeResult dev.mam.example.orchestrator.workers.BuyStockWorker.buy(dev.mam.example.orchestrator.model.TradeRequest) with threadCount 1 and polling interval set to 100 ms
+2026-11-02T20:28:15.066+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] c.n.c.s.w.e.t.AnnotatedWorkerExecutor    : Adding worker for task sell_stock, method public dev.mam.example.orchestrator.model.TradeResult dev.mam.example.orchestrator.workers.SellStockWorker.sell(dev.mam.example.orchestrator.model.TradeRequest) with threadCount 1 and polling interval set to 100 ms
+2026-11-02T20:28:15.066+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] c.n.c.s.w.e.t.AnnotatedWorkerExecutor    : Adding worker for task update_market, method public dev.mam.example.orchestrator.model.MarketSnapshot dev.mam.example.orchestrator.workers.UpdateMarketWorker.update(dev.mam.example.orchestrator.model.MarketRequest) with threadCount 1 and polling interval set to 100 ms
+2026-11-02T20:28:15.067+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] c.n.c.s.w.e.t.AnnotatedWorkerExecutor    : Starting [buy_stock, sell_stock, update_market] with threadCount {buy_stock=1, update_market=1, sell_stock=1}
+2026-11-02T20:28:15.067+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] c.n.c.s.w.e.t.AnnotatedWorkerExecutor    : Worker domains {}
+2026-11-02T20:28:15.067+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] c.n.c.s.w.e.t.AnnotatedWorkerExecutor    : Worker workerToPollTimeout (in millis) {buy_stock=100, update_market=100, sell_stock=100}
+2026-11-02T20:28:15.067+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 1] c.n.c.c.automator.TaskRunnerConfigurer   : Domain map for tasks = {}
+2026-11-02T20:28:15.067+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 2] c.n.c.c.automator.TaskRunnerConfigurer   : Domain map for tasks = {}
+2026-11-02T20:28:15.067+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 3] c.n.c.c.automator.TaskRunnerConfigurer   : Domain map for tasks = {}
+2026-11-02T20:28:15.068+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] m.e.o.StockTraderOrchestratorApplication : Started StockTraderOrchestratorApplication in 2.59 seconds (process running for 2.776)
+2026-11-02T20:28:15.068+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 2] c.n.c.client.automator.TaskRunner        : taskUpdateV2 is set to false for sell_stock
+2026-11-02T20:28:15.068+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 1] c.n.c.client.automator.TaskRunner        : taskUpdateV2 is set to false for buy_stock
+2026-11-02T20:28:15.068+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 3] c.n.c.client.automator.TaskRunner        : taskUpdateV2 is set to false for update_market
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 2] c.n.c.client.automator.TaskRunner        : Polling errors will be sampled at every 100 error (after the first 100 errors) for taskType sell_stock
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 1] c.n.c.client.automator.TaskRunner        : Polling errors will be sampled at every 100 error (after the first 100 errors) for taskType buy_stock
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 3] c.n.c.client.automator.TaskRunner        : Polling errors will be sampled at every 100 error (after the first 100 errors) for taskType update_market
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 1] c.n.c.client.automator.TaskRunner        : Starting Worker for taskType 'buy_stock' with 1 threads, 100 ms polling interval and domain null
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 2] c.n.c.client.automator.TaskRunner        : Starting Worker for taskType 'sell_stock' with 1 threads, 100 ms polling interval and domain null
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] m.e.o.StockTraderOrchestratorApplication :  >>> Running with argument(s): []
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 3] c.n.c.client.automator.TaskRunner        : Starting Worker for taskType 'update_market' with 1 threads, 100 ms polling interval and domain null
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 1] c.n.c.client.automator.TaskRunner        : Polling errors for taskType buy_stock will be printed at every 100 occurrence.
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 2] c.n.c.client.automator.TaskRunner        : Polling errors for taskType sell_stock will be printed at every 100 occurrence.
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 3] c.n.c.client.automator.TaskRunner        : Polling errors for taskType update_market will be printed at every 100 occurrence.
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 1] c.n.c.client.automator.TaskRunner        : Initialized the task lease extend executor
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 2] c.n.c.client.automator.TaskRunner        : Initialized the task lease extend executor
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 3] c.n.c.client.automator.TaskRunner        : Initialized the task lease extend executor
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 2] c.n.c.c.automator.TaskRunnerConfigurer   : Starting worker sell_stock
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 1] c.n.c.c.automator.TaskRunnerConfigurer   : Starting worker buy_stock
+2026-11-02T20:28:15.069+02:00  INFO 99557 --- [stock-trader-orchestrator] [   TaskRunner 3] c.n.c.c.automator.TaskRunnerConfigurer   : Starting worker update_market
+2026-11-02T20:28:15.380+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Registered workflow definition agentic_stock_trader_autonomous v3
+2026-11-02T20:28:15.380+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Starting workflow with arguments: []
+2026-11-02T20:28:15.646+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Track the agent here: https://developer.orkescloud.com/execution/owte2b2bb171-d6eb-11f1-a4af-d6895b6537e9
+2026-11-02T20:28:20.360+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 1: Bought 8 NVDA at 121.34 (Opening position in a high-momentum AI leader while keeping well over 10% cash and under the 40% single-stock cap.) | cash: 4029.28 | total value: 4968.0 (-0.6%)
+2026-11-02T20:28:22.569+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 2: Bought 4 MSFT at 402.73 (Diversifying into a large-cap leader with solid momentum while keeping cash well above 10% and each position under the 40% cap.) | cash: 2418.36 | total value: 4953.08 (-0.9%)
+2026-11-02T20:28:24.943+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 3: Bought 5 AAPL at 215.97 (Adds a large-cap holding at 215.97 for diversification, keeping each position under 40% and cash above 10%.) | cash: 1338.51 | total value: 4953.08 (-0.9%)
+2026-11-02T20:28:29.333+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 4: Bought 4 GOOGL at 165.83 (Adds a new large-cap holding to diversify, costing about $663 and leaving cash around 13.6% of total value, above the 10% minimum.) | cash: 675.19 | total value: 5026.94 (0.5%)
+2026-11-02T20:28:33.817+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 5: Bought 1 GOOGL at 159.3 (GOOGL at 159.30 is the only holding I can afford while keeping cash just above the 10% minimum, which adds a little exposure without breaching the limits.) | cash: 515.89 | total value: 4934.61 (-1.3%)
+2026-11-02T20:28:36.067+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 6: Held (Cash is 10.5% of total value, so any purchase would breach the 10% minimum, and no position is near the 40% cap or a clear exit signal.) | cash: 515.89 | total value: 4981.35 (-0.4%)
+2026-11-02T20:28:38.263+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 7: Held (Cash is 10.4% of total value, only about $18 above the 10% minimum, so no listed stock can be bought without breaching the cash rule.) | cash: 515.89 | total value: 4899.73 (-2.0%)
+2026-11-02T20:28:40.526+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 8: Held (Cash is about $26 above the 10% minimum, which is too little to buy any listed stock, and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 4899.73 (-2.0%)
+2026-11-02T20:28:45.087+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 9: Held (Spare cash above the 10% minimum is only about $27, which is less than the cheapest listed stock (GOOGL at $151.88), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 5026.29 (0.5%)
+2026-11-02T20:28:47.284+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 10: Held (Cash is about $13 above the 10% minimum, which is too little to buy any listed stock, and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 5029.42 (0.6%)
+2026-11-02T20:28:49.530+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 11: Held (Cash is about $13 above the 10% minimum, too little to buy any listed stock, and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 5065.72 (1.3%)
+2026-11-02T20:28:51.846+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 12: Held (Cash is about $9 above the 10% minimum, less than the cheapest listed stock (GOOGL at $158.48), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 5066.54 (1.3%)
+2026-11-02T20:28:54.061+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 13: Held (Cash of about $515.89 is only roughly $9 above the 10% minimum, which is less than the cheapest listed stock (GOOGL at $165.55), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 5021.37 (0.4%)
+2026-11-02T20:28:56.323+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 14: Held (Cash is about $13.75 above the 10% minimum ($502.14 of $5,021.37 total), less than the cheapest listed stock (GOOGL at $170.48), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 4932.87 (-1.3%)
+2026-11-02T20:28:58.569+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 15: Held (Spare cash above the 10% minimum is only about $22.60, less than the cheapest listed stock (GOOGL at $164.34), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 4852.59 (-2.9%)
+2026-11-02T20:29:00.832+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 16: Held (Spare cash above the 10% minimum is about $30.63, less than the cheapest listed stock (GOOGL at $162.24), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 4824.06 (-3.5%)
+2026-11-02T20:29:03.084+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 17: Held (Spare cash above the 10% minimum is about $33, less than the cheapest listed stock (GOOGL at $156.04), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 4686.85 (-6.3%)
+2026-11-02T20:29:05.389+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 18: Held (Cash is about 11% of total value, only about $47 above the 10% minimum, which is less than the cheapest listed stock (GOOGL at $155.53), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 4686.85 (-6.3%)
+2026-11-02T20:29:09.904+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Turn 19: Held (Cash is $515.89, only about $44 above the 10% minimum of $471.59, which is less than the cheapest stock (GOOGL at $154.22), and no position is near the 40% cap or showing a clear exit signal.) | cash: 515.89 | total value: 4761.86 (-4.8%)
+2026-11-02T20:29:12.109+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] d.m.e.o.service.WorkflowService          : Agent COMPLETED: {
+  "total_value" : 4761.86,
+  "last_trade" : "Turn 20: Held (Cash of $515.89 is only about $40 above the 10% minimum of roughly $476, less than the cheapest listed stock (GOOGL at $156.06), and no position is near the 40% cap or showing a clear exit signal.)",
+  "portfolio" : {
+    "MSFT" : 4,
+    "NVDA" : 8,
+    "GOOGL" : 5,
+    "AAPL" : 5
+  },
+  "prices" : {
+    "MSFT" : 432.03,
+    "GOOGL" : 156.06,
+    "NVDA" : 103.2,
+    "AAPL" : 182.39,
+    "TSLA" : 289.93,
+    "AMZN" : 245.03
+  },
+  "starting_balance" : 5000,
+  "cash" : 515.89,
+  "iterations" : 20,
+  "change_percent" : -4.8
+}
+2026-11-02T20:29:12.110+02:00  INFO 99557 --- [stock-trader-orchestrator] [           main] m.e.o.StockTraderOrchestratorApplication :  <<< Exiting application
