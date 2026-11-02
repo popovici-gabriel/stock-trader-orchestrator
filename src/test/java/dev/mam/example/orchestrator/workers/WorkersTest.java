@@ -15,6 +15,8 @@ import com.netflix.conductor.common.metadata.tasks.TaskResult;
 import com.netflix.conductor.sdk.workflow.executor.task.AnnotatedWorker;
 
 import dev.mam.example.orchestrator.config.MarketData;
+import dev.mam.example.orchestrator.config.PriceHistoryProperties;
+import dev.mam.example.orchestrator.service.PriceHistory;
 import dev.mam.example.orchestrator.model.InstrumentPrice;
 import dev.mam.example.orchestrator.model.MarketRequest;
 import dev.mam.example.orchestrator.model.TradeRequest;
@@ -58,8 +60,9 @@ class WorkersTest {
 
     @Test
     void updateMarket_onFirstTurn_startsFromConfiguredPricesAndUsesSnakeCaseKeys() throws Exception {
+        PriceHistory priceHistory = new PriceHistory(new PriceHistoryProperties(10));
         UpdateMarketWorker worker = new UpdateMarketWorker(
-                new MarketData(List.of(new InstrumentPrice("AAPL", new BigDecimal("100.00")))));
+                new MarketData(List.of(new InstrumentPrice("AAPL", new BigDecimal("100.00")))), priceHistory);
         Task task = task(Map.of("prices", Map.of(), "portfolio", Map.of(), "balance", 1000, "starting_balance", 1000));
 
         TaskResult result = execute(worker, "update", MarketRequest.class, task);
@@ -69,6 +72,7 @@ class WorkersTest {
                 .containsOnlyKeys("AAPL");
         assertThat(result.getOutputData().get("total_value")).isEqualTo(new BigDecimal("1000.00"));
         assertThat(result.getOutputData().get("allocation")).isEqualTo(Map.of("cash", new BigDecimal("100.0")));
+        assertThat(priceHistory.get("AAPL")).hasSize(1);
     }
 
     private static Task task(Map<String, Object> input) {

@@ -43,7 +43,7 @@ public class StockTraderOrchestratorApplication implements CommandLineRunner {
 
     static void main(String[] args) {
         var context = new SpringApplicationBuilder(StockTraderOrchestratorApplication.class)
-                .web(WebApplicationType.NONE)
+                .web(WebApplicationType.SERVLET)
                 .run(args);
         System.exit(SpringApplication.exit(context));
     }

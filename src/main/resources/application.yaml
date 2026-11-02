@@ -6,7 +6,16 @@ spring:
   profiles:
     group:
       default: stage-workstation,brand-any, local
+  ai:
+    mcp:
+      server:
+        name: stock-trader-price-history
+        protocol: STREAMABLE
+        streamable-http:
+          mcp-endpoint: /mcp
 trader:
+  history:
+    max-size: 50
   llm:
     provider: Claude
     model: claude-haiku-5-5

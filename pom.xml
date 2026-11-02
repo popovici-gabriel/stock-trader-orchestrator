@@ -11,7 +11,7 @@
     <version>1.0-SNAPSHOT</version>
     <packaging>spring-boot-jar</packaging>
     <name>stock-trader-orchestrator</name>
-    <description>Spring Boot AI Temporal.io Playground</description>
+    <description>Spring Boot AI Netflix Conductor Playground</description>
     <url>https://git.mam.dev/GROUP/stock-trader-orchestrator</url>
     <organization>
         <name>Paid Products Application Development Romania</name>
@@ -35,8 +35,24 @@
         <java.version>25</java.version>
         <projectVersionPolicyId>ONOArtifactoryVersionPolicy</projectVersionPolicyId>
         <mam-project.lifecycleState>PLANNED</mam-project.lifecycleState>
+        <spring-ai.version>2.0.1</spring-ai.version>
     </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.conductoross</groupId>
             <artifactId>conductor-client-spring-boot4</artifactId>

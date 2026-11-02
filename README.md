@@ -201,7 +201,13 @@ The server is set by `conductor.client.root-uri` in `application.yaml` (default 
 
 The server needs an LLM integration with the name in `trader.llm.provider` (default `Claude`), because `decide_trade` runs server-side. `trader.llm.model` selects the model.
 
-Run the tests with `mvn test`.
+Run the tests with `mvn test`. The MCP endpoint test (`PriceHistoryMcpEndpointIT`) runs with `mvn verify`.
+
+### Price history MCP server (proof of concept)
+
+While the application runs, it also serves an [MCP](https://modelcontextprotocol.io) server (Spring AI, Streamable HTTP) at `http://localhost:8080/mcp`. It exposes one read-only tool, `get_price_history(ticker)`, which returns the recorded prices of an instrument, oldest first (case-insensitive ticker, empty list for an unknown one). `UpdateMarketWorker` records every price it produces in an in-memory `PriceHistory`; `trader.history.max-size` (default 50) bounds it per instrument. The history is shared by all workflow runs and is lost on restart.
+
+This is a standalone proof of concept: the workflow does not call it, and Orkes Cloud could not reach a local server anyway. Try it with any MCP client (for example MCP Inspector: `npx @modelcontextprotocol/inspector`, transport "Streamable HTTP", URL above) while a workflow is running. The endpoint is unauthenticated and explicitly permitted in `WebSecurityConfig` (CSRF is ignored for it only).
 
 ### Changing the behaviour
 

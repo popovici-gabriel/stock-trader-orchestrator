@@ -8,7 +8,6 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -38,9 +37,11 @@ public class WebSecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/.well-known/security.txt").permitAll()
                         .requestMatchers("/").permitAll()
+                        .requestMatchers("/mcp").permitAll()
                         .anyRequest().denyAll()
                 )
-                .csrf(Customizer.withDefaults())
+                // MCP clients do not send CSRF tokens; the endpoint only serves read-only tools
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/mcp"))
                 .build();
     }
 

@@ -17,6 +17,7 @@ import dev.mam.example.orchestrator.model.Account;
 import dev.mam.example.orchestrator.model.InstrumentPrice;
 import dev.mam.example.orchestrator.model.MarketRequest;
 import dev.mam.example.orchestrator.model.MarketSnapshot;
+import dev.mam.example.orchestrator.service.PriceHistory;
 
 /**
  * Simulated market: each price moves by up to 5% per turn. Returns the account's value and allocation.
@@ -25,9 +26,11 @@ import dev.mam.example.orchestrator.model.MarketSnapshot;
 public class UpdateMarketWorker {
 
     private final MarketData marketData;
+    private final PriceHistory priceHistory;
 
-    UpdateMarketWorker(MarketData marketData) {
+    UpdateMarketWorker(MarketData marketData, PriceHistory priceHistory) {
         this.marketData = marketData;
+        this.priceHistory = priceHistory;
     }
 
     @WorkerTask(value = "update_market")
@@ -42,6 +45,8 @@ public class UpdateMarketWorker {
 
         Map<String, BigDecimal> prices = new LinkedHashMap<>();
         current.forEach((ticker, price) -> prices.put(ticker, money(price.multiply(randomMove()))));
+
+        priceHistory.record(prices);
 
         Account account = request.account();
         BigDecimal totalValue = money(account.totalValue(prices));
