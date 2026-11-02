@@ -1,16 +1,23 @@
 package dev.mam.example.orchestrator.service;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
 import org.springframework.stereotype.Service;
 
+import com.netflix.conductor.client.http.MetadataClient;
 import com.netflix.conductor.client.http.WorkflowClient;
 import com.netflix.conductor.client.spring.ClientProperties;
 import com.netflix.conductor.common.metadata.workflow.StartWorkflowRequest;
+import com.netflix.conductor.common.metadata.workflow.WorkflowDef;
 import com.netflix.conductor.common.run.Workflow;
 
+import dev.mam.example.orchestrator.config.LlmProperties;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import tools.jackson.databind.ObjectMapper;
@@ -21,11 +28,27 @@ import tools.jackson.databind.ObjectMapper;
 public class WorkflowService {
     private static final String WORKFLOW_NAME = "agentic_stock_trader_autonomous";
 
+    private static final String WORKFLOW_DEF_RESOURCE = "/agentic_stock_trader_workflow.json";
+
     private final WorkflowClient workflowClient;
+
+    private final MetadataClient metadataClient;
 
     private final ClientProperties clientProperties;
 
     private final ObjectMapper objectMapper;
+
+    private final LlmProperties llmProperties;
+
+    public void registerWorkflowDef() {
+        try (InputStream in = WorkflowService.class.getResourceAsStream(WORKFLOW_DEF_RESOURCE)) {
+            WorkflowDef def = objectMapper.readValue(in, WorkflowDef.class);
+            metadataClient.updateWorkflowDefs(List.of(def));
+            log.info("Registered workflow definition {} v{}", def.getName(), def.getVersion());
+        } catch (IOException e) {
+            throw new UncheckedIOException("Could not read " + WORKFLOW_DEF_RESOURCE, e);
+        }
+    }
 
     public String startWorkflow(String... args) {
         log.info("Starting workflow with arguments: {}", (Object) args);
@@ -35,7 +58,8 @@ public class WorkflowService {
         request.setVersion(1);
         request.setInput(Map.of(
                 "instructions", args.length > 0 ? String.join(" ", args) : "Trade actively to grow the account",
-                "model", System.getenv().getOrDefault("DEFAULT_MODEL", "claude-haiku-5-5")));
+                "llmProvider", llmProperties.provider(),
+                "model", llmProperties.model()));
 
         String workflowId = workflowClient.startWorkflow(request);
         log.info("Track the agent here: {}", uiHost(clientProperties.getRootUri()) + "/execution/" + workflowId);

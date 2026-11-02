@@ -9,10 +9,12 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 import dev.mam.example.orchestrator.service.WorkflowService;
 
 @SpringBootApplication
+@ConfigurationPropertiesScan
 public class StockTraderOrchestratorApplication implements CommandLineRunner {
 
     private static final Logger LOG = LoggerFactory.getLogger(StockTraderOrchestratorApplication.class);
@@ -26,6 +28,7 @@ public class StockTraderOrchestratorApplication implements CommandLineRunner {
     @Override
     public void run(String... args) throws InterruptedException {
         LOG.info(" >>> Running with argument(s): {}", Arrays.toString(args));
+        workflowService.registerWorkflowDef();
         String workflowId = workflowService.startWorkflow(args);
         Runtime.getRuntime().addShutdownHook(Thread.ofPlatform().unstarted(() -> {
             try {

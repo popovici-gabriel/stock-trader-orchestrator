@@ -6,6 +6,10 @@ spring:
   profiles:
     group:
       default: stage-workstation,brand-any, local
+trader:
+  llm:
+    provider: Claude
+    model: claude-haiku-5-5
 conductor:
   client:
     root-uri: https://developer.orkescloud.com/api

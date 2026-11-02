@@ -1,14 +1,12 @@
 {
   "name": "agentic_stock_trader_autonomous",
   "description": "Autonomous stock trading agent: an LLM makes one trading decision per turn, workers execute it, and the market and account live in workflow variables",
-  "version": 1,
+  "version": 2,
   "schemaVersion": 2,
   "ownerEmail": "trader-demo@example.com",
   "inputParameters": ["instructions", "initial_balance", "llmProvider", "model"],
   "inputTemplate": {
-    "initial_balance": 5000,
-    "llmProvider": "Claude",
-    "model": "claude-haiku-5-5"
+    "initial_balance": 5000
   },
   "tasks": [
     {
