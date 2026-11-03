@@ -1,20 +1,52 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+# Project context (shown to AI when creating artifacts)
+context: |
+  Domain: simulated stock-trading agent. An LLM (Claude, via the Conductor LLM_CHAT_COMPLETE task) decides
+  buy/sell/hold each turn; Conductor workers execute the decisions on an in-memory account. No real money or market.
+  Internal 1&1 Mail & Media project: never add open source licenses, never commit secrets (the untracked
+  application-local.yaml holds local credentials), no PII in logs.
+
+  Tech stack: Java 25 (JDK 26 locally compiles it), Maven (`mvn`, parent portalpom3 manages versions), Spring Boot 4.1
+  (Jackson 3 `tools.jackson`), Spring MVC + Spring Security + Actuator, Hammer starters, Spring AI 2.0 (MCP server,
+  webmvc starter, BOM imported in pom.xml), Netflix/Orkes Conductor client `conductor-client-spring-boot4` 6.0.
+  Avoid Lombok in new code (WorkflowService still uses it), Guava and Apache Commons. Config in YAML only.
+
+  Architecture: the CLI app (`StockTraderOrchestratorApplication`, a CommandLineRunner on a servlet web app) registers
+  `agentic_stock_trader_workflow.json` (workflow agentic_stock_trader_autonomous) in Conductor and starts it. The
+  workflow loops (max 20 turns or +-20% change): update_market, record_market, decide_trade (LLM), optional
+  get_price_history (CALL_MCP_TOOL), then a SWITCH to buy_stock / sell_stock / hold. State lives in workflow variables.
+  Workers (`@WorkerTask`) are in `workers`, typed records in `model` (Account, TradeRequest, MarketSnapshot, ...),
+  `*Properties` records in `config`, services in `service` (WorkflowService, PriceHistory), the MCP tool in `resource`.
+  A Spring AI MCP server (STATELESS Streamable HTTP, `/mcp`) exposes read-only `get_price_history(ticker)` backed by the
+  in-memory PriceHistory. WebSecurityConfig is default-deny with explicit permits (`/`, `/mcp`, `/-system/**` actuator).
+
+  Environments: profile `local` (in the default profile group) points to a Conductor OSS server on
+  http://localhost:8080/api without credentials; Orkes Cloud (developer.orkescloud.com) uses
+  CONDUCTOR_AUTH_KEY/CONDUCTOR_AUTH_SECRET and cannot reach the local MCP server (the CALL_MCP_TOOL task is optional).
+
+  Conventions: 4-space indent, lines <= 130, SLF4J parameterized logging, constructor injection,
+  `@Configuration(proxyBeanMethods = false)`, `@ConfigurationProperties` records named `*Properties`. Money is
+  BigDecimal rounded to 2 decimals. Workflow variable and input names are snake_case.
+
+  Testing: JUnit 5 + AssertJ + Mockito, test methods without a `test` prefix, prefer @WebMvcTest slices with security
+  enabled, tests must not depend on order. `mvn test -Ddocker.skip=true` for unit tests, `mvn verify` adds `*IT`
+  tests (e.g. the MCP endpoint test). Workers are tested through the Conductor SDK's AnnotatedWorker. Run builds with
+  JAVA_HOME pointing to a JDK that supports release 25 (e.g. ~/.sdkman/candidates/java/26.0.2-tem).
+
+  Docs: README.md describes the workflow, the typed models and the MCP server; keep it in sync with behavior changes.
+  Respond to the user in Romanian by default; code, specs and docs stay in English.
 
 # Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+rules:
+  proposal:
+    - Include a Non-goals section
+    - State explicitly whether the Conductor workflow definition changes
+  design:
+    - Say how the change behaves on a local Conductor versus Orkes Cloud when relevant
+    - Record unverified assumptions about Conductor or Spring AI as risks or open questions
+  specs:
+    - Use SHALL/MUST requirements with WHEN/THEN scenarios
+  tasks:
+    - Put a spike or verification task first when an external behavior (Conductor, MCP, LLM) is unverified
+    - Include updating tests and README.md as tasks
