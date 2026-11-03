@@ -1,0 +1,11 @@
+server:
+  port: 8081
+trader:
+  llm:
+    provider: anthropic
+    model: claude-haiku-5-5
+conductor:
+  client:
+    root-uri: http://localhost:8080/api
+    verifying-ssl: false
+    worker-name-prefix: stock-trader-orchestrator
