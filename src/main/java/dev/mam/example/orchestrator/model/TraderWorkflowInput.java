@@ -11,7 +11,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @param initialBalance cash the account starts with
  * @param llmProvider name of the LLM provider integration
  * @param model name of the LLM model
+ * @param mcpServerUrl URL of the price history MCP server, called by the workflow
  */
 public record TraderWorkflowInput(String instructions, @JsonProperty("initial_balance") BigDecimal initialBalance,
-        String llmProvider, String model) {
+        String llmProvider, String model, @JsonProperty("mcp_server_url") String mcpServerUrl) {
 }

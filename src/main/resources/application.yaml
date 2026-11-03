@@ -10,12 +10,14 @@ spring:
     mcp:
       server:
         name: stock-trader-price-history
-        protocol: STREAMABLE
+        protocol: STATELESS
         streamable-http:
           mcp-endpoint: /mcp
 trader:
   history:
     max-size: 50
+  mcp:
+    server-url: http://localhost:8081/mcp
   llm:
     provider: Claude
     model: claude-haiku-5-5

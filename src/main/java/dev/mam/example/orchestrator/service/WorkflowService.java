@@ -19,6 +19,7 @@ import com.netflix.conductor.common.run.Workflow;
 
 import dev.mam.example.orchestrator.config.AccountProperties;
 import dev.mam.example.orchestrator.config.LlmProperties;
+import dev.mam.example.orchestrator.config.McpProperties;
 import dev.mam.example.orchestrator.model.TraderWorkflowInput;
 import dev.mam.example.orchestrator.model.TradingProgress;
 import lombok.AllArgsConstructor;
@@ -46,6 +47,7 @@ public class WorkflowService {
 
     private final AccountProperties accountProperties;
 
+    private final McpProperties mcpProperties;
     public void registerWorkflowDef() {
         try (InputStream in = WorkflowService.class.getResourceAsStream(WORKFLOW_DEF_RESOURCE)) {
             WorkflowDef def = objectMapper.readValue(in, WorkflowDef.class);
@@ -66,7 +68,8 @@ public class WorkflowService {
                 args.length > 0 ? String.join(" ", args) : "Trade actively to grow the account",
                 accountProperties.initialBalance(),
                 llmProperties.provider(),
-                llmProperties.model()), new TypeReference<>() {
+                llmProperties.model(),
+                mcpProperties.serverUrl()), new TypeReference<>() {
         }));
 
         String workflowId = workflowClient.startWorkflow(request);

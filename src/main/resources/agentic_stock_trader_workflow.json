@@ -71,6 +71,19 @@
           }
         },
         {
+          "name": "get_price_history",
+          "taskReferenceName": "get_price_history_ref",
+          "type": "CALL_MCP_TOOL",
+          "optional": true,
+          "inputParameters": {
+            "mcpServer": "${workflow.input.mcp_server_url}",
+            "method": "get_price_history",
+            "arguments": {
+              "ticker": "${decide_trade_ref.output.result.ticker}"
+            }
+          }
+        },
+        {
           "name": "execute_decision",
           "taskReferenceName": "execute_decision_ref",
           "type": "SWITCH",
