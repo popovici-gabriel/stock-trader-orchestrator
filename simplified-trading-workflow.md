@@ -1,4 +1,4 @@
-# Simplified Trading Workflow
+# Simulated Stock Trader Workflow
 
 ```mermaid
 flowchart TD
